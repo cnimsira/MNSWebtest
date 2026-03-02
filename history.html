@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minneriya National College | History</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --primary: #f4c430;
+        --accent: #3b82f6;
+        --text: #ffffff;
+        --text-dim: #a1a1aa;
+        --glass: rgba(10, 10, 10, 0.85);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.4;
+        overflow-x: hidden;
+        padding-top: 70px;
+        font-size: 14px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .section-padding {
+        padding: 70px 0;
+      }
+      .tag {
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        display: block;
+      }
+      .heading {
+        font-size: clamp(25px, 5vw, 50px);
+        line-height: 1;
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.6s;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .glow {
+        position: fixed;
+        width: 50vw;
+        height: 50vw;
+        filter: blur(150px);
+        z-index: -1;
+        opacity: 0.1;
+        border-radius: 50%;
+      }
+      .glow-1 {
+        top: -10%;
+        right: -10%;
+        background: var(--primary);
+      }
+      .glow-2 {
+        bottom: -10%;
+        left: -10%;
+        background: var(--accent);
+      }
+
+      /* NAVBAR */
+      .nav-wrapper {
+        position: fixed;
+        top: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+      }
+      .nav-bar {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--card-border);
+        padding: 10px 20px;
+        border-radius: 100px;
+        display: flex;
+        gap: 12px;
+        max-width: 1100px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+      .nav-bar a {
+        color: var(--text-dim);
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+      .nav-bar a:hover {
+        color: var(--primary);
+      }
+      .logo img {
+        height: 35px;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .hero-logo {
+        height: 200px;
+        margin-bottom: 15px;
+      }
+      .hero p {
+        max-width: 500px;
+        margin-bottom: 25px;
+        font-size: 14px;
+      }
+
+      /* NEWS SECTION */
+      .news-section {
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+      }
+      .news-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .news-item:nth-child(even) {
+        grid-template-areas: "text img";
+      }
+      .news-img {
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        height: 300px;
+      }
+      .news-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+      }
+      .news-content p {
+        color: var(--text-dim);
+        margin-bottom: 15px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--card-border);
+        padding: 50px 0 30px;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        body {
+          padding: 10px;
+        }
+        .news-item {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .news-img {
+          height: 250px;
+        }
+        .hero-logo {
+          height: 150px;
+        }
+      }
+      @media (max-width: 500px) {
+        .hero p {
+          font-size: 13px;
+        }
+        .news-img {
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- NAVBAR -->
+    <div class="nav-wrapper">
+      <nav class="nav-bar">
+        <div class="logo"><img src="images/logo.png" alt="School Logo" /></div>
+        <a href="index.html">Home</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <img src="images/logo.png" class="hero-logo" alt="School Logo" />
+      <span class="tag">Since 1926</span>
+      <h1 class="heading">MNS HISTORY</h1>
+      <p style="font-weight: bolder; color: #f4c430">
+        To be proud of virtue, Wisdom, and Strength
+      </p>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="section-padding container" id="history">
+      <span class="tag">Our History</span>
+      <h2 class="heading">A Legacy of Excellence</h2>
+      <div class="news-section reveal">
+        <!-- History Item 1 -->
+        <div class="news-item">
+          <div class="news-img">
+            <img
+              src="https://images.unsplash.com/photo-1565074012518-54d16cb9e77d?auto=format&fit=crop&w=800&q=80"
+              alt="Old School Building"
+            />
+          </div>
+          <div class="news-content">
+            <p>
+              Founded in 1958, Minneriya National College began as a small
+              institution serving the local community with dedication and
+              discipline.
+            </p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-img">
+            <img
+              src="https://images.unsplash.com/photo-1565074012518-54d16cb9e77d?auto=format&fit=crop&w=800&q=80"
+              alt="Old School Building"
+            />
+          </div>
+          <div class="news-content">
+            <p>
+              Founded in 1958, Minneriya National College began as a small
+              institution serving the local community with dedication and
+              discipline.
+            </p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-img">
+            <img
+              src="https://images.unsplash.com/photo-1565074012518-54d16cb9e77d?auto=format&fit=crop&w=800&q=80"
+              alt="Old School Building"
+            />
+          </div>
+          <div class="news-content">
+            <p>
+              Founded in 1958, Minneriya National College began as a small
+              institution serving the local community with dedication and
+              discipline.
+            </p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-img">
+            <img
+              src="https://images.unsplash.com/photo-1565074012518-54d16cb9e77d?auto=format&fit=crop&w=800&q=80"
+              alt="Old School Building"
+            />
+          </div>
+          <div class="news-content">
+            <p>
+              Founded in 1958, Minneriya National College began as a small
+              institution serving the local community with dedication and
+              discipline.
+            </p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-img">
+            <img
+              src="https://images.unsplash.com/photo-1565074012518-54d16cb9e77d?auto=format&fit=crop&w=800&q=80"
+              alt="Old School Building"
+            />
+          </div>
+          <div class="news-content">
+            <p>
+              Founded in 1958, Minneriya National College began as a small
+              institution serving the local community with dedication and
+              discipline.
+            </p>
+          </div>
+        </div>
+    </section>
+
+    <footer class="footer container">
+      <p>
+        &copy; 2026 Minneriya National College |
+        <a
+          style="color: var(--primary)"
+          href="https://cntwebselling.netlify.app/"
+          >CNT Web Design</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      // Reveal animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

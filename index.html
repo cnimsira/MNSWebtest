@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minneriya National College | Excellence in Education</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #050505;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --primary: #f4c430;
+        --accent: #3b82f6;
+        --text: #ffffff;
+        --text-dim: #a1a1aa;
+        --glass: rgba(10, 10, 10, 0.85);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.4;
+        padding-top: 70px;
+        font-size: 14px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .section-padding {
+        padding: 80px 0;
+      }
+      .tag {
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        display: block;
+        text-transform: uppercase;
+      }
+      .heading {
+        font-size: clamp(28px, 5vw, 50px);
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+      .glow {
+        position: fixed;
+        width: 50vw;
+        height: 50vw;
+        filter: blur(150px);
+        z-index: -1;
+        opacity: 0.1;
+        border-radius: 50%;
+      }
+      .glow-1 {
+        top: -10%;
+        right: -10%;
+        background: var(--primary);
+      }
+      .glow-2 {
+        bottom: -10%;
+        left: -10%;
+        background: var(--accent);
+      }
+      .nav-wrapper {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+        z-index: 1000;
+      }
+      .nav-bar {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--card-border);
+        padding: 8px 15px;
+        border-radius: 100px;
+        display: flex;
+        gap: 15px;
+        max-width: 1100px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+      .nav-bar a {
+        color: var(--text-dim);
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+      .nav-bar a:hover {
+        color: var(--primary);
+      }
+      .logo img {
+        height: 35px;
+      }
+      .hero {
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .hero-logo {
+        height: 300px;
+        margin-bottom: 15px;
+      }
+      .hero p {
+        max-width: 550px;
+        margin-bottom: 25px;
+        color: var(--text-dim);
+      }
+
+      /* Slideshow */
+      .slideshow-container {
+        position: relative;
+        margin: 50px auto;
+        max-width: 1000px;
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        background: #000;
+      }
+      .slide {
+        display: none;
+        width: 100%;
+        height: auto;
+        text-align: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      .slide img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: inline-block;
+      }
+      .active-slide {
+        display: block;
+        opacity: 1;
+        position: relative;
+      }
+      .dot-container {
+        text-align: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+      .dot {
+        height: 12px;
+        width: 12px;
+        margin: 0 5px 5px 5px;
+        background-color: var(--text-dim);
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+      }
+      .active-dot {
+        background-color: var(--primary);
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .about-img {
+        height: 350px;
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+      }
+      .about-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+      }
+
+      /* Academics */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+      }
+      .bento-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        padding: 25px;
+        border-radius: 25px;
+      }
+      .bento-card i {
+        font-size: 28px;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+      .bento-card h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+      .bento-card p {
+        font-size: 13px;
+        color: var(--text-dim);
+      }
+
+      /* Stats */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        text-align: center;
+      }
+      .stats-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        padding: 25px;
+        border-radius: 20px;
+      }
+      .stats-card h3 {
+        color: var(--primary);
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+      .stats-card p {
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+
+      /* Quote */
+      .quote-section {
+        background: linear-gradient(135deg, #111, #050505);
+        border: 1px solid var(--card-border);
+        border-radius: 40px;
+        padding: 60px 40px;
+        text-align: center;
+      }
+      .quote-text {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(20px, 3vw, 32px);
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      /* Admissions */
+      .admission-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 40px;
+        padding: 40px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--card-border);
+        padding: 12px;
+        border-radius: 12px;
+        color: #fff;
+      }
+      .btn {
+        background: var(--primary);
+        color: #000;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn1 {
+        background: var(--primary);
+        color: #000;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn2 {
+        background: var(--primary);
+        color: #000;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Contact */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 40px;
+        padding: 40px;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 13px;
+      }
+      .contact-info i {
+        color: var(--primary);
+        margin-right: 8px;
+      }
+      .footer {
+        border-top: 1px solid var(--card-border);
+        padding: 50px 0 30px;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 10px;
+        }
+        .about-grid,
+        .admission-container,
+        .contact-container {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .hero {
+          min-height: auto;
+          padding: 60px 0;
+        }
+        .about-img {
+          height: 200px;
+        }
+        .bento-card,
+        .stats-card,
+        .admission-container > div,
+        .contact-container > div {
+          padding: 15px;
+          border-radius: 20px;
+        }
+        .bento-card h3,
+        .stats-card h3,
+        .admission-container h2,
+        .contact-container h2 {
+          font-size: clamp(16px, 4vw, 20px);
+        }
+        .bento-card p,
+        .stats-card p,
+        .admission-container p,
+        .contact-container p {
+          font-size: 12px;
+        }
+        .nav-bar a {
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+        .slide img {
+          max-height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- NAV -->
+    <div class="nav-wrapper">
+      <nav class="nav-bar">
+        <div class="logo"><img src="images/logo.png" /></div>
+        <a href="#home">Home</a>
+        <a href="#about">Our School</a>
+        <a href="#v&m">Vission & Mission</a>
+        <a href="#stats">Statistics</a>
+        <a href="#apply">Admissions</a>
+        <a href="#academics">Academics</a>
+        <a href="#contact">Contact</a>
+        <a href="history.html">History</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="news.html">News</a>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
+      <img src="images/logo.png" class="hero-logo" />
+      <span class="tag">Since 1926</span>
+      <h1 class="heading">MINNERIYA NATIONAL SCHOOL</h1>
+      <p style="font-weight: bolder; color: #f4c430">
+        To be proud of virtue, Wisdom, and Strength
+      </p>
+    </section>
+
+    <!-- Slideshow -->
+    <section class="slideshow-container">
+      <div class="slide active-slide">
+        <img src="images/logo.png" />
+      </div>
+      <div class="slide">
+        <img src="images/img (2).jpeg" />
+      </div>
+      <div class="slide">
+        <img src="images/img (3).jpeg" />
+      </div>
+      <div class="slide">
+        <img src="images/img (4).jpeg" />
+      </div>
+      <div class="slide">
+        <img src="images/img (5).jpeg" />
+      </div>
+      <div class="slide">
+        <img src="images/img (6).jpeg" />
+      </div>
+      <div class="slide">
+        <img src="images/img (2).png" />
+      </div>
+      <div class="slide">
+        <img src="images/img (2).png" />
+      </div>
+      <div class="slide">
+        <img src="images/img (1).jpeg" />
+      </div>
+      <div class="dot-container">
+        <span class="dot active-dot" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+        <span class="dot" onclick="currentSlide(6)"></span>
+        <span class="dot" onclick="currentSlide(7)"></span>
+        <span class="dot" onclick="currentSlide(8)"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section-padding container" id="about">
+      <span class="tag">About Us</span>
+      <h2 class="heading">Our School</h2>
+      <div class="about-grid">
+        <div>
+          <p style="color: var(--text-dim)">
+            Minneriya National College is committed to delivering excellence in
+            education, developing character, and building leadership skills for
+            the future.
+          </p>
+        </div>
+        <div class="about-img">
+          <img
+            src="https://images.unsplash.com/photo-1580582932707-520aed937b7b"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section class="section-padding container" id="v&m">
+      <h2 class="heading">Vision and Mission</h2>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <h3 style="font-size: xx-large; color: #f4c430">Vision</h3>
+          <p style="font-size: large">
+            Strong foundation in literacy and numeracy.
+          </p>
+        </div>
+        <div class="bento-card">
+          <h3 style="font-size: xx-large; color: #f4c430">Mission</h3>
+          <p style="font-size: large">
+            To provide quality education that develops critical thinking and
+            character.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section-padding container" id="stats">
+      <span class="tag">Achievements</span>
+      <h2 class="heading">Our Statistics</h2>
+      <div class="stats-grid">
+        <div class="stats-card">
+          <h3>1200+</h3>
+          <p>Students</p>
+        </div>
+        <div class="stats-card">
+          <h3>85+</h3>
+          <p>Teachers</p>
+        </div>
+        <div class="stats-card">
+          <h3>98%</h3>
+          <p>Exam Success</p>
+        </div>
+        <div class="stats-card">
+          <h3>65+</h3>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section-padding container">
+      <div class="quote-section">
+        <div class="quote-text">"Education is the passport to the future."</div>
+        <div class="quote-author">
+          - Principle Of Minneriya National College
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section class="section-padding container" id="apply">
+      <div class="admission-container">
+        <div>
+          <span class="tag">Admissions 2026</span>
+          <h2 class="heading" style="font-size: 32px">Join Our School</h2>
+          <p style="color: var(--text-dim)">Applications are now open.</p>
+        </div>
+        <form>
+          <div class="form-group">
+            <input type="text" placeholder="Student Name" required />
+          </div>
+          <div class="form-group">
+            <select required>
+              <option value="">Select Grade</option>
+              <option>Primary</option>
+              <option>Secondary</option>
+              <option>Advanced Level</option>
+            </select>
+          </div>
+          <button class="btn">Submit Application</button>
+        </form>
+      </div>
+    </section>
+
+    <style>
+      /* Admissions Section */
+      .acnon-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 40px;
+        padding: 60px 40px;
+        text-align: center;
+      }
+
+      /* Title Tag */
+      .tag {
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      /* Button Wrapper */
+      .big-buttons {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      a {
+        color: #000;
+        text-decoration: none;
+      }
+
+      /* Big Buttons */
+      .btn3,
+      .btn4 {
+        background: var(--primary);
+        color: #000;
+        border: none;
+        border-radius: 20px;
+        padding: 25px 60px;
+        font-size: 20px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 280px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Hover Effect */
+      .btn3:hover,
+      .btn4:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .big-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn3 {
+          width: 100%;
+        }
+        .btn4 {
+          width: 100%;
+        }
+      }
+    </style>
+
+    <section class="section-padding container" id="apply">
+      <div class="acnon-container">
+        <span class="tag">Academic & Non-Academic</span>
+
+        <div class="big-buttons">
+          <form>
+            <button class="btn3"><a href="academic.html">Academic</a></button>
+          </form>
+
+          <form>
+            <button class="btn4">
+              <a href="nonacademic.html">Non-Academic</a>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section class="section-padding container" id="contact">
+      <span class="tag">Contact Us</span>
+      <h2 class="heading">Get in Touch</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div>
+            <i class="fas fa-map-marker-alt"></i> Polonnaruwa, Sri Lanka
+          </div>
+          <div><i class="fas fa-phone"></i> +94 712345678</div>
+          <div><i class="fas fa-envelope"></i> info@minneriya.lk</div>
+        </div>
+        <form id="contactForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <textarea
+              id="message"
+              rows="3"
+              placeholder="Message"
+              required
+            ></textarea>
+          </div>
+          <button class="btn">Send via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <p>
+        &copy; 2026 Minneriya National College |
+        <a
+          style="color: var(--primary)"
+          href="https://cntwebselling.netlify.app/"
+          >CNT Web Design</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      // WhatsApp Contact
+      const number = "94712345678";
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const message = document.getElementById("message").value;
+          const text = `Hello, I am ${name}. ${message}`;
+          window.open(
+            `https://wa.me/${number}?text=${encodeURIComponent(text)}`,
+            "_blank",
+          );
+        });
+
+      // Slideshow JS
+      let slideIndex = 0;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function showSlides() {
+        slides.forEach((s) => {
+          s.classList.remove("active-slide");
+        });
+        dots.forEach((d) => {
+          d.classList.remove("active-dot");
+        });
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+        slides[slideIndex - 1].classList.add("active-slide");
+        dots[slideIndex - 1].classList.add("active-dot");
+        setTimeout(showSlides, 4000);
+      }
+      showSlides();
+
+      function currentSlide(n) {
+        slideIndex = n;
+        slides.forEach((s) => {
+          s.classList.remove("active-slide");
+        });
+        dots.forEach((d) => {
+          d.classList.remove("active-dot");
+        });
+        slides[n].classList.add("active-slide");
+        dots[n].classList.add("active-dot");
+      }
+    </script>
+  </body>
+</html>

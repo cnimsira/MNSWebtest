@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minneriya National College | Gallery</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --primary: #f4c430;
+        --accent: #3b82f6;
+        --text: #ffffff;
+        --text-dim: #a1a1aa;
+        --glass: rgba(10, 10, 10, 0.85);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding-top: 70px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .heading {
+        font-size: clamp(28px, 5vw, 50px);
+        margin-bottom: 25px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .tag {
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-align: center;
+        display: block;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      /* Glow */
+      .glow {
+        position: fixed;
+        width: 50vw;
+        height: 50vw;
+        filter: blur(150px);
+        z-index: -1;
+        opacity: 0.1;
+        border-radius: 50%;
+      }
+      .glow-1 {
+        top: -10%;
+        right: -10%;
+        background: var(--primary);
+      }
+      .glow-2 {
+        bottom: -10%;
+        left: -10%;
+        background: var(--accent);
+      }
+
+      /* NAV */
+      .nav-wrapper {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+        z-index: 1000;
+      }
+
+      .nav-bar {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--card-border);
+        padding: 8px 15px;
+        border-radius: 100px;
+        display: flex;
+        gap: 15px;
+        max-width: 1100px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+
+      .nav-bar a {
+        color: var(--text-dim);
+        text-decoration: none;
+        padding: 8px 12px;
+      }
+
+      .nav-bar a:hover {
+        color: var(--primary);
+      }
+
+      .logo img {
+        height: 35px;
+      }
+
+      /* HERO */
+      .hero {
+        text-align: center;
+        padding: 100px 0 60px;
+      }
+
+      /* GALLERY GRID */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        cursor: pointer;
+        transition: 0.4s;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        opacity: 0.9;
+        transition: 0.4s;
+      }
+
+      .gallery-item:hover img {
+        opacity: 1;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+      }
+
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 20px;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .footer {
+        border-top: 1px solid var(--card-border);
+        padding: 40px 0;
+        margin-top: 80px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      @media (max-width: 768px) {
+        .gallery-item img {
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- NAV -->
+    <div class="nav-wrapper">
+      <nav class="nav-bar">
+        <div class="logo"><img src="images/logo.png" /></div>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <span class="tag">Memories & Moments</span>
+      <h1 class="heading">School Gallery</h1>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section-padding container">
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="images/img (1).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (2).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (3).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (4).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (5).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (6).jpeg" /></div>
+        <div class="gallery-item"><img src="images/img (2).png" /></div>
+        <div class="gallery-item"><img src="images/logo.png" /></div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <img src="" id="lightbox-img" />
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <p>
+        &copy; 2026 Minneriya National College |
+        <a
+          style="color: var(--primary)"
+          href="https://cntwebselling.netlify.app/"
+          >CNT Web Design</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      const galleryItems = document.querySelectorAll(".gallery-item img");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      galleryItems.forEach((img) => {
+        img.addEventListener("click", () => {
+          lightbox.classList.add("active");
+          lightboxImg.src = img.src;
+        });
+      });
+
+      lightbox.addEventListener("click", () => {
+        lightbox.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
